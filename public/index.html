@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CampusCare — See It. Report It. Resolve It.</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="/css/enhancements.css" />
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════════════
+       SIDEBAR NAVIGATION
+  ═══════════════════════════════════════════ -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="logo">
+        <div class="logo-icon">
+          <i class="fas fa-leaf"></i>
+        </div>
+        <div class="logo-text">
+          <span class="logo-name">CampusCare</span>
+          <span class="logo-tagline">AI Issue Intelligence</span>
+        </div>
+      </div>
+      <button class="sidebar-toggle" id="sidebarToggle" aria-label="Toggle sidebar">
+        <i class="fas fa-bars"></i>
+      </button>
+    </div>
+
+    <nav class="sidebar-nav">
+      <div class="nav-section-label">Main</div>
+      <a href="#" class="nav-item active" data-page="dashboard">
+        <i class="fas fa-gauge-high"></i>
+        <span>Dashboard</span>
+      </a>
+      <a href="#" class="nav-item" data-page="report">
+        <i class="fas fa-circle-plus"></i>
+        <span>Report Issue</span>
+        <div class="nav-badge new">AI</div>
+      </a>
+      <a href="#" class="nav-item" data-page="issues">
+        <i class="fas fa-list-check"></i>
+        <span>All Issues</span>
+      </a>
+      <a href="#" class="nav-item" data-page="resolve">
+        <i class="fas fa-circle-check"></i>
+        <span>Resolution Hub</span>
+      </a>
+
+      <div class="nav-section-label">Intelligence</div>
+      <a href="#" class="nav-item" data-page="map">
+        <i class="fas fa-map-location-dot"></i>
+        <span>Campus Map</span>
+        <div class="nav-badge new">NEW</div>
+      </a>
+      <a href="#" class="nav-item" data-page="assistant">
+        <i class="fas fa-robot"></i>
+        <span>AI Assistant</span>
+        <div class="nav-badge gemini">Gemini</div>
+      </a>
+
+      <div class="nav-section-label">Info</div>
+      <div class="nav-item sidebar-api-status" id="sidebarApiStatus">
+        <i class="fas fa-circle-dot" id="apiStatusIcon"></i>
+        <span id="apiStatusText">Checking API...</span>
+      </div>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="sidebar-footer-info">
+        <i class="fab fa-google"></i>
+        <span>Powered by Gemini AI</span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ═══════════════════════════════════════════
+       MAIN CONTENT AREA
+  ═══════════════════════════════════════════ -->
+  <main class="main-content" id="mainContent">
+
+    <!-- Top Bar -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="mobile-menu-btn" id="mobileMenuBtn">
+          <i class="fas fa-bars"></i>
+        </button>
+        <div class="page-breadcrumb">
+          <span id="pageTitle">Dashboard</span>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <div class="topbar-badge">
+          <i class="fas fa-sparkles"></i>
+          <span>MLH Hackathon Demo</span>
+        </div>
+        <button class="btn-icon" title="Refresh data" onclick="refreshCurrentPage()">
+          <i class="fas fa-rotate-right"></i>
+        </button>
+      </div>
+    </header>
+
+    <!-- ═══════════════════ PAGE: DASHBOARD ═══════════════════ -->
+    <section class="page active" id="page-dashboard">
+      <div class="page-header-row">
+        <div>
+          <h1>Overview Dashboard</h1>
+          <p>Real-time campus maintenance intelligence</p>
+        </div>
+        <div class="demo-mode-badge" id="demoModeBadge">
+          <i class="fas fa-flask"></i>
+          <span>Demo Mode — Sample Data Active</span>
+        </div>
+      </div>
+
+      <!-- Stats Grid -->
+      <div class="stats-grid" id="statsGrid">
+        <div class="stat-card loading">
+          <div class="stat-icon total"><i class="fas fa-file-lines"></i></div>
+          <div class="stat-info">
+            <div class="stat-number" id="stat-total">—</div>
+            <div class="stat-label">Total Issues</div>
+          </div>
+        </div>
+        <div class="stat-card loading">
+          <div class="stat-icon pending"><i class="fas fa-clock"></i></div>
+          <div class="stat-info">
+            <div class="stat-number" id="stat-pending">—</div>
+            <div class="stat-label">Pending</div>
+          </div>
+        </div>
+        <div class="stat-card loading">
+          <div class="stat-icon inprogress"><i class="fas fa-wrench"></i></div>
+          <div class="stat-info">
+            <div class="stat-number" id="stat-inprogress">—</div>
+            <div class="stat-label">In Progress</div>
+          </div>
+        </div>
+        <div class="stat-card loading">
+          <div class="stat-icon resolved"><i class="fas fa-circle-check"></i></div>
+          <div class="stat-info">
+            <div class="stat-number" id="stat-resolved">—</div>
+            <div class="stat-label">Resolved</div>
+          </div>
+        </div>
+        <div class="stat-card loading">
+          <div class="stat-icon high"><i class="fas fa-triangle-exclamation"></i></div>
+          <div class="stat-info">
+            <div class="stat-number" id="stat-high">—</div>
+            <div class="stat-label">High Priority</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── Gemini Intelligence Center ── -->
+      <div class="intel-center" id="intelCenter">
+        <div class="intel-header">
+          <div class="intel-title">
+            <div class="intel-icon"><i class="fas fa-brain"></i></div>
+            <div>
+              <h2>Gemini Intelligence Center</h2>
+              <span class="intel-subtitle">AI-generated insights from your actual campus data</span>
+            </div>
+          </div>
+          <div class="ai-generated-badge" id="aiGeneratedBadge">
+            <i class="fas fa-sparkles"></i> AI Generated
+          </div>
+        </div>
+
+        <div class="intel-body" id="intelBody">
+          <!-- Health Score + Summary -->
+          <div class="intel-health-row">
+            <div class="health-score-ring" id="healthScoreRing">
+              <svg viewBox="0 0 120 120" class="ring-svg">
+                <circle cx="60" cy="60" r="50" class="ring-bg"/>
+                <circle cx="60" cy="60" r="50" class="ring-fill" id="ringFill"/>
+              </svg>
+              <div class="ring-label">
+                <span class="ring-number" id="healthScoreNum">—</span>
+                <span class="ring-text">Health Score</span>
+              </div>
+            </div>
+            <div class="health-summary-block">
+              <div class="health-label-pill" id="healthLabelPill">Loading…</div>
+              <p class="health-summary-text" id="healthSummaryText">
+                <span class="intel-skeleton"></span>
+                <span class="intel-skeleton short"></span>
+              </p>
+            </div>
+          </div>
+
+          <!-- Intel Cards Row -->
+          <div class="intel-cards">
+            <div class="intel-card">
+              <div class="intel-card-icon cat-icon"><i class="fas fa-tags"></i></div>
+              <div class="intel-card-info">
+                <div class="intel-card-label">Top Issue Category</div>
+                <div class="intel-card-value" id="intelTopCat">—</div>
+              </div>
+            </div>
+            <div class="intel-card">
+              <div class="intel-card-icon high-icon"><i class="fas fa-fire"></i></div>
+              <div class="intel-card-info">
+                <div class="intel-card-label">High Priority Unresolved</div>
+                <div class="intel-card-value" id="intelHighUnresolved">—</div>
+              </div>
+            </div>
+            <div class="intel-card">
+              <div class="intel-card-icon loc-icon"><i class="fas fa-location-dot"></i></div>
+              <div class="intel-card-info">
+                <div class="intel-card-label">Recurring Locations</div>
+                <div class="intel-card-value" id="intelRecurring">—</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Recommendations -->
+          <div class="intel-recs">
+            <h4><i class="fas fa-wand-magic-sparkles"></i> AI Maintenance Recommendations</h4>
+            <ul class="recs-list" id="recsList">
+              <li><span class="intel-skeleton"></span></li>
+              <li><span class="intel-skeleton short"></span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Dashboard Grid -->
+      <div class="dashboard-grid">
+        <div class="card dashboard-card recent-issues-card">
+          <div class="card-header">
+            <h3><i class="fas fa-clock-rotate-left"></i> Recent Reports</h3>
+            <button class="btn-text" onclick="navigateTo('issues')">View All</button>
+          </div>
+          <div class="card-body" id="recentIssuesList">
+            <div class="skeleton-list">
+              <div class="skeleton-item"></div>
+              <div class="skeleton-item"></div>
+              <div class="skeleton-item"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card dashboard-card category-card">
+          <div class="card-header">
+            <h3><i class="fas fa-chart-pie"></i> Issue Categories</h3>
+          </div>
+          <div class="card-body" id="categoryChart">
+            <div class="skeleton-list">
+              <div class="skeleton-item"></div>
+              <div class="skeleton-item"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card dashboard-card quick-actions-card">
+          <div class="card-header">
+            <h3><i class="fas fa-bolt"></i> Quick Actions</h3>
+          </div>
+          <div class="card-body">
+            <button class="quick-action-btn" onclick="navigateTo('report')">
+              <div class="qa-icon"><i class="fas fa-camera"></i></div>
+              <div class="qa-text">
+                <span class="qa-title">Report Issue</span>
+                <span class="qa-desc">Upload &amp; analyze with AI</span>
+              </div>
+            </button>
+            <button class="quick-action-btn" onclick="navigateTo('map')">
+              <div class="qa-icon" style="background:linear-gradient(135deg,#8b5cf6,#6366f1)"><i class="fas fa-map-location-dot"></i></div>
+              <div class="qa-text">
+                <span class="qa-title">Campus Map</span>
+                <span class="qa-desc">View issue locations</span>
+              </div>
+            </button>
+            <button class="quick-action-btn" onclick="navigateTo('resolve')">
+              <div class="qa-icon"><i class="fas fa-check-double"></i></div>
+              <div class="qa-text">
+                <span class="qa-title">Track Resolutions</span>
+                <span class="qa-desc">Before &amp; after photos</span>
+              </div>
+            </button>
+            <button class="quick-action-btn" onclick="navigateTo('assistant')">
+              <div class="qa-icon gemini-icon"><i class="fas fa-robot"></i></div>
+              <div class="qa-text">
+                <span class="qa-title">Ask AI Assistant</span>
+                <span class="qa-desc">Powered by Gemini</span>
+              </div>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════ PAGE: REPORT ISSUE ═══════════════════ -->
+    <section class="page" id="page-report">
+      <div class="page-header">
+        <h1>Report a Campus Issue</h1>
+        <p>Upload a photo and let Gemini AI analyze the problem automatically</p>
+      </div>
+
+      <div class="report-layout">
+        <div class="card report-upload-card">
+          <div class="card-header">
+            <h3><i class="fas fa-camera"></i> Upload Photo</h3>
+            <div class="ai-badge"><i class="fas fa-sparkles"></i> Gemini Vision</div>
+          </div>
+          <div class="card-body">
+            <div class="upload-zone" id="uploadZone">
+              <input type="file" id="imageInput" accept="image/*" hidden />
+              <div class="upload-placeholder" id="uploadPlaceholder">
+                <div class="upload-icon"><i class="fas fa-cloud-arrow-up"></i></div>
+                <h4>Drag &amp; Drop or Click to Upload</h4>
+                <p>JPEG, PNG, WebP up to 10MB</p>
+                <button class="btn btn-primary" onclick="document.getElementById('imageInput').click()">
+                  <i class="fas fa-folder-open"></i> Choose File
+                </button>
+              </div>
+              <div class="image-preview-wrapper hidden" id="imagePreviewWrapper">
+                <img id="imagePreview" alt="Preview" />
+                <div class="image-preview-overlay">
+                  <button class="btn btn-sm btn-ghost" onclick="clearImage()">
+                    <i class="fas fa-trash"></i> Remove
+                  </button>
+                  <button class="btn btn-sm btn-ghost" onclick="document.getElementById('imageInput').click()">
+                    <i class="fas fa-rotate"></i> Replace
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card report-details-card">
+          <div class="card-header">
+            <h3><i class="fas fa-pen-to-square"></i> Issue Details</h3>
+          </div>
+          <div class="card-body">
+            <form id="reportForm" onsubmit="submitReport(event)">
+              <div class="form-group">
+                <label class="form-label" for="reportDescription">
+                  <i class="fas fa-comment"></i> Brief Description
+                  <span class="form-hint">Optional — helps AI be more accurate</span>
+                </label>
+                <textarea id="reportDescription" class="form-control" rows="3"
+                  placeholder="Describe what you see... e.g., 'Water is dripping from the ceiling near the door'"
+                  maxlength="500"></textarea>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="reportLocation">
+                  <i class="fas fa-location-dot"></i> Campus Location <span class="required">*</span>
+                </label>
+                <select id="reportLocation" class="form-control" required>
+                  <option value="">Select a location...</option>
+                  <option value="Academic Block - Block A">Academic Block - Block A</option>
+                  <option value="Academic Block - Block B">Academic Block - Block B</option>
+                  <option value="Academic Block - Block C">Academic Block - Block C</option>
+                  <option value="Boys Hostel - Block A">Boys Hostel - Block A</option>
+                  <option value="Boys Hostel - Block B">Boys Hostel - Block B</option>
+                  <option value="Girls Hostel - Block A">Girls Hostel - Block A</option>
+                  <option value="Girls Hostel - Block B">Girls Hostel - Block B</option>
+                  <option value="Central Canteen Area">Central Canteen Area</option>
+                  <option value="Main Library">Main Library</option>
+                  <option value="Sports Complex">Sports Complex</option>
+                  <option value="Main Pathway">Main Pathway</option>
+                  <option value="Parking Area">Parking Area</option>
+                  <option value="Administrative Block">Administrative Block</option>
+                  <option value="Laboratory Block">Laboratory Block</option>
+                  <option value="Workshop Area">Workshop Area</option>
+                  <option value="Campus Entrance / Gate">Campus Entrance / Gate</option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="reporterName">
+                  <i class="fas fa-user"></i> Reported By
+                </label>
+                <input type="text" id="reporterName" class="form-control"
+                  placeholder="Your name (optional)" maxlength="100" />
+              </div>
+              <div class="form-actions">
+                <button type="submit" class="btn btn-primary btn-large btn-analyze" id="analyzeBtn" disabled>
+                  <i class="fas fa-sparkles"></i>
+                  <span>Analyze with Gemini AI</span>
+                </button>
+                <p class="form-note">
+                  <i class="fas fa-info-circle"></i>
+                  An image must be uploaded before analysis
+                </p>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <div class="analysis-loading hidden" id="analysisLoading">
+        <div class="loading-card">
+          <div class="ai-pulse">
+            <div class="pulse-ring"></div>
+            <div class="pulse-ring"></div>
+            <i class="fas fa-robot"></i>
+          </div>
+          <h3>Analyzing with Gemini AI</h3>
+          <p>Identifying issues, assessing priority, and generating recommendations...</p>
+          <div class="loading-steps">
+            <div class="step active" id="step1"><i class="fas fa-eye"></i> Examining image</div>
+            <div class="step" id="step2"><i class="fas fa-tags"></i> Categorizing issue</div>
+            <div class="step" id="step3"><i class="fas fa-wand-magic-sparkles"></i> Generating report</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="analysis-result hidden" id="analysisResult"></div>
+    </section>
+
+    <!-- ═══════════════════ PAGE: ALL ISSUES ═══════════════════ -->
+    <section class="page" id="page-issues">
+      <div class="page-header">
+        <h1>All Campus Issues</h1>
+        <p>Search, filter, and manage all reported incidents</p>
+      </div>
+      <div class="card filters-card">
+        <div class="filters-row">
+          <div class="search-wrapper">
+            <i class="fas fa-search search-icon"></i>
+            <input type="text" id="issueSearch" class="search-input"
+              placeholder="Search by title, location..." oninput="filterIssues()" />
+          </div>
+          <div class="filter-group">
+            <select class="filter-select" id="filterStatus" onchange="filterIssues()">
+              <option value="">All Status</option>
+              <option value="Pending">Pending</option>
+              <option value="In Progress">In Progress</option>
+              <option value="Resolved">Resolved</option>
+            </select>
+            <select class="filter-select" id="filterPriority" onchange="filterIssues()">
+              <option value="">All Priority</option>
+              <option value="Critical">Critical</option>
+              <option value="High">High</option>
+              <option value="Medium">Medium</option>
+              <option value="Low">Low</option>
+            </select>
+            <select class="filter-select" id="filterCategory" onchange="filterIssues()">
+              <option value="">All Categories</option>
+              <option value="Plumbing">Plumbing</option>
+              <option value="Electrical">Electrical</option>
+              <option value="Furniture">Furniture</option>
+              <option value="Sanitation">Sanitation</option>
+              <option value="Infrastructure">Infrastructure</option>
+              <option value="Safety">Safety</option>
+              <option value="Other">Other</option>
+            </select>
+            <button class="btn btn-ghost btn-sm" onclick="clearFilters()">
+              <i class="fas fa-filter-circle-xmark"></i> Clear
+            </button>
+          </div>
+        </div>
+        <div class="filter-results-info" id="filterResultsInfo">Loading issues...</div>
+      </div>
+      <div class="issues-grid" id="issuesGrid"></div>
+    </section>
+
+    <!-- ═══════════════════ PAGE: CAMPUS MAP ═══════════════════ -->
+    <section class="page" id="page-map">
+      <div class="page-header">
+        <h1>Campus Issue Map</h1>
+        <p>Illustrative layout — click any marker to view incident details</p>
+      </div>
+
+      <div class="map-layout">
+        <div class="card map-card">
+          <div class="card-header">
+            <h3><i class="fas fa-map"></i> Campus Layout</h3>
+            <div class="map-legend">
+              <span class="legend-dot critical"></span>Critical
+              <span class="legend-dot high"></span>High
+              <span class="legend-dot medium"></span>Medium
+              <span class="legend-dot low"></span>Low / Resolved
+            </div>
+          </div>
+          <div class="card-body map-body">
+            <div class="campus-map" id="campusMap">
+              <!-- Zones drawn by JS -->
+            </div>
+            <p class="map-disclaimer">
+              <i class="fas fa-info-circle"></i>
+              Illustrative campus layout — not to geographic scale.
+              Positions represent reported locations.
+            </p>
+          </div>
+        </div>
+
+        <div class="card map-info-card" id="mapInfoCard">
+          <div class="map-info-empty">
+            <i class="fas fa-map-pin"></i>
+            <h3>Select a Marker</h3>
+            <p>Click any marker on the map to view issue details.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════ PAGE: RESOLUTION HUB ═══════════════════ -->
+    <section class="page" id="page-resolve">
+      <div class="page-header">
+        <h1>Resolution Hub</h1>
+        <p>Upload after-repair photos and track issue resolution with evidence</p>
+      </div>
+      <div class="resolution-layout">
+        <div class="card resolution-list-card">
+          <div class="card-header">
+            <h3><i class="fas fa-list"></i> Issues Awaiting Resolution</h3>
+            <div class="count-badge" id="pendingResolutionCount">0</div>
+          </div>
+          <div class="card-body" id="resolutionIssueList"></div>
+        </div>
+        <div class="card resolution-panel-card" id="resolutionPanel">
+          <div class="resolution-panel-empty">
+            <i class="fas fa-arrow-left"></i>
+            <h3>Select an Issue</h3>
+            <p>Choose an issue from the list to add resolution evidence or update its status.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════ PAGE: AI ASSISTANT ═══════════════════ -->
+    <section class="page" id="page-assistant">
+      <div class="page-header">
+        <h1>AI Campus Assistant</h1>
+        <p>Ask questions about campus issues — answers grounded in real data</p>
+      </div>
+      <div class="assistant-layout">
+        <div class="card chat-card">
+          <div class="card-header">
+            <div class="chat-header-info">
+              <div class="ai-avatar"><i class="fas fa-robot"></i></div>
+              <div>
+                <h3>CampusCare AI</h3>
+                <span class="status-dot online"></span>
+                <span class="chat-status" id="chatStatus">Ready</span>
+              </div>
+            </div>
+            <div class="ai-badge"><i class="fab fa-google"></i> Gemini Flash</div>
+          </div>
+          <div class="chat-messages" id="chatMessages">
+            <div class="chat-message ai">
+              <div class="message-avatar"><i class="fas fa-robot"></i></div>
+              <div class="message-bubble">
+                <p>Hello! I'm the CampusCare AI Assistant powered by Google Gemini. I answer questions using your <strong>actual campus issue data</strong> — not generic responses.</p>
+                <p>Try asking:</p>
+                <ul>
+                  <li>Which issues are most urgent right now?</li>
+                  <li>How many water leakage issues are pending?</li>
+                  <li>What should maintenance prioritize this week?</li>
+                  <li>Summarize the sanitation problems on campus.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <div class="chat-input-area">
+            <div class="suggested-questions" id="suggestedQuestions">
+              <button class="sq-btn" onclick="sendSuggestedQuestion(this)">Most urgent issues?</button>
+              <button class="sq-btn" onclick="sendSuggestedQuestion(this)">Pending high priority</button>
+              <button class="sq-btn" onclick="sendSuggestedQuestion(this)">Resolution rate summary</button>
+              <button class="sq-btn" onclick="sendSuggestedQuestion(this)">Top maintenance priorities</button>
+              <button class="sq-btn" onclick="sendSuggestedQuestion(this)">Which locations need attention?</button>
+            </div>
+            <div class="chat-input-row">
+              <input type="text" id="chatInput" class="chat-input"
+                placeholder="Ask about campus issues..." onkeydown="handleChatKey(event)" maxlength="500" />
+              <button class="btn btn-primary btn-send" id="sendBtn" onclick="sendChatMessage()">
+                <i class="fas fa-paper-plane"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card ai-context-card">
+          <div class="card-header">
+            <h3><i class="fas fa-database"></i> Live Context</h3>
+          </div>
+          <div class="card-body">
+            <p class="context-desc">The AI assistant has access to this live data:</p>
+            <div class="context-stats" id="contextStats"></div>
+            <div class="context-note">
+              <i class="fas fa-shield-halved"></i>
+              <p>All answers are grounded in real issue records. The AI cannot invent statistics.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ═══════════════════════════════════════════
+       ISSUE DETAIL MODAL
+  ═══════════════════════════════════════════ -->
+  <div class="modal-overlay hidden" id="issueModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="modalTitle">Issue Details</h3>
+        <button class="modal-close" onclick="closeModal()"><i class="fas fa-xmark"></i></button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- Toast notifications -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script src="/js/app.js"></script>

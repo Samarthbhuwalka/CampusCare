@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="280" viewBox="0 0 400 280">
+  <rect width="400" height="280" fill="#1e293b"/>
+  <rect x="1" y="1" width="398" height="278" fill="none" stroke="#334155" stroke-width="1"/>
+  <!-- image icon -->
+  <rect x="160" y="90" width="80" height="60" rx="6" fill="none" stroke="#475569" stroke-width="2"/>
+  <circle cx="176" cy="108" r="6" fill="#475569"/>
+  <polyline points="160,140 185,115 205,132 220,118 240,140" fill="none" stroke="#475569" stroke-width="2" stroke-linejoin="round"/>
+  <!-- label -->
+  <text x="200" y="184" text-anchor="middle" fill="#64748b" font-family="Inter,system-ui,sans-serif" font-size="13" font-weight="500">No Image Available</text>
+</svg>
